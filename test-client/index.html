@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSocket Test</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>WebSocket Test</h2>
+  <p id="status">Connecting...</p>
+
+  <script>
+  const socket = io("http://localhost:5000");
+
+  socket.on("metalPrices", (data) => {
+    document.getElementById("status").innerHTML = `
+      <strong>Gold:</strong> $${data.gold} <br>
+      <strong>Silver:</strong> $${data.silver} <br>
+      <small>Updated at: ${data.time}</small>
+    `;
+  });
+</script>
+
+</body>
+</html>
